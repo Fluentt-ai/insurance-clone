@@ -289,9 +289,22 @@ let voiceAgent = null;
 
 // 페이지 로드 시 초기화
 document.addEventListener('DOMContentLoaded', () => {
+    // 백엔드 서버 URL 설정
     const serverUrl = window.location.hostname === 'localhost'
         ? 'ws://localhost:3001'
-        : 'wss://your-server-url.com'; // 프로덕션 URL로 변경 필요
+        : null; // 프로덕션 백엔드 URL이 설정되지 않음
+
+    if (!serverUrl && window.location.hostname !== 'localhost') {
+        // 프로덕션에서 백엔드가 설정되지 않은 경우
+        const toggleButton = document.getElementById('toggleVoiceAgent');
+        if (toggleButton) {
+            toggleButton.addEventListener('click', () => {
+                alert('🚧 음성 에이전트 서비스 준비 중입니다.\n\n백엔드 서버가 아직 배포되지 않았습니다.\n로컬 환경에서 사용하시려면:\n\n1. server 폴더에서 npm install\n2. .env 파일에 OPENAI_API_KEY 설정\n3. npm start로 서버 실행\n4. http://localhost:3000 에서 접속');
+            });
+        }
+        console.warn('⚠️ 음성 에이전트: 백엔드 서버가 설정되지 않았습니다.');
+        return;
+    }
 
     voiceAgent = new VoiceAgent(serverUrl);
     voiceAgent.initialize();
