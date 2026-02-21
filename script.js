@@ -275,5 +275,17 @@ window.addEventListener('scroll', function() {
 document.querySelector('.floating-buttons').style.opacity = '0';
 document.querySelector('.floating-buttons').style.transition = 'opacity 0.3s ease';
 
+// 음성 에이전트 위젯 제어
+function openVoiceWidget() {
+    const widget = document.getElementById('voiceAgentWidget');
+    widget.classList.add('open');
+}
+
+function toggleVoiceWidget() {
+    const widget = document.getElementById('voiceAgentWidget');
+    widget.classList.toggle('open');
+}
+
 console.log('🏥 DB손해보험 건강보험 클론 페이지가 로드되었습니다.');
 console.log('📌 이 페이지는 데모용으로 제작되었으며, 실제 보험 가입 기능은 포함되지 않습니다.');
+console.log('🎤 음성 에이전트 기능이 추가되었습니다.');

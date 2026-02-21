@@ -487,6 +487,25 @@
         </div>
     </div>
 
+    <!-- 음성 에이전트 위젯 -->
+    <div id="voiceAgentWidget" class="voice-agent-widget">
+        <div class="voice-agent-header">
+            <h3>🎤 AI 음성 상담</h3>
+            <button class="voice-agent-minimize" onclick="toggleVoiceWidget()">−</button>
+        </div>
+        <div class="voice-agent-body">
+            <div id="voiceAgentStatus" class="voice-status ready">준비 중...</div>
+            <div id="voiceTranscript" class="voice-transcript"></div>
+            <button id="toggleVoiceAgent" class="btn-voice-toggle">음성 상담 시작</button>
+        </div>
+    </div>
+
+    <!-- 음성 에이전트 플로팅 버튼 -->
+    <button class="voice-agent-float" onclick="openVoiceWidget()">
+        <span class="voice-icon">🎤</span>
+    </button>
+
     <script src="script.js"></script>
+    <script src="voice-agent.js"></script>
 </body>
 </html>
