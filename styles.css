@@ -1,0 +1,891 @@
+/* 전역 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 접근성 바로가기 */
+.skip-nav {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    background: #000;
+    text-align: center;
+}
+
+.skip-nav a {
+    display: inline-block;
+    padding: 10px 20px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.skip-nav a:focus {
+    top: 0;
+}
+
+/* 헤더 */
+.header {
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0066cc;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: #0066cc;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* 버튼 스타일 */
+.btn-primary,
+.btn-secondary,
+.btn-contact,
+.btn-login {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: #0066cc;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #0052a3;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #0066cc;
+    border: 1px solid #0066cc;
+}
+
+.btn-secondary:hover {
+    background: #f0f7ff;
+}
+
+.btn-contact {
+    background: #ff6b00;
+    color: #fff;
+}
+
+.btn-login {
+    background: #fff;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+/* 탭 네비게이션 */
+.tab-navigation {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabs {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    overflow-x: auto;
+}
+
+.tab {
+    padding: 15px 30px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.tab:hover {
+    background: #f5f5f5;
+}
+
+.tab.active {
+    border-bottom-color: #0066cc;
+    color: #0066cc;
+    font-weight: 600;
+}
+
+/* 메인 콘텐츠 */
+.main-content {
+    padding: 40px 0;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+/* 히어로 배너 */
+.hero-banner {
+    background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+    color: #fff;
+    padding: 60px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.hero-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 40px;
+    line-height: 1.4;
+}
+
+.hero-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.feature-item {
+    text-align: center;
+}
+
+.feature-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.feature-item p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.feature-item strong {
+    display: block;
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+.hero-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.badge-event {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* 계산기 섹션 */
+.calculator-section {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.calculator-form {
+    max-width: 600px;
+}
+
+.form-row {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #0066cc;
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+    margin-right: 8px;
+}
+
+.occupation-input {
+    display: flex;
+    gap: 10px;
+}
+
+.occupation-input .form-input {
+    flex: 1;
+}
+
+.btn-search {
+    padding: 12px 20px;
+    background: #666;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-search:hover {
+    background: #555;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-calculate {
+    flex: 1;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* 보험료 결과 */
+.premium-result {
+    margin-top: 30px;
+    padding: 30px;
+    background: #f0f7ff;
+    border-radius: 10px;
+    border: 2px solid #0066cc;
+}
+
+.result-header h4 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #0066cc;
+}
+
+.result-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.premium-amount {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.amount-label {
+    font-size: 14px;
+    color: #666;
+}
+
+.amount-value {
+    font-size: 36px;
+    font-weight: bold;
+    color: #0066cc;
+}
+
+.btn-apply {
+    padding: 15px 40px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* 상품 특징 */
+.product-features {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    padding: 30px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.feature-card h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 프로세스 단계 */
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.step {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    background: #0066cc;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+.step h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.step p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 정보 박스 */
+.info-box,
+.notice-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border-left: 4px solid #0066cc;
+}
+
+.info-box h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #0066cc;
+}
+
+.info-box ul {
+    list-style-position: inside;
+    color: #666;
+}
+
+.info-box li {
+    margin-bottom: 10px;
+    padding-left: 10px;
+}
+
+.notice-box {
+    background: #fff9e6;
+    border-left-color: #ffb800;
+}
+
+.notice-box p {
+    color: #666;
+    margin-bottom: 5px;
+}
+
+/* 보장내용 리스트 */
+.coverage-list {
+    display: grid;
+    gap: 20px;
+}
+
+.coverage-item {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.coverage-item h4 {
+    font-size: 20px;
+    color: #0066cc;
+    margin-bottom: 15px;
+}
+
+.coverage-detail {
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.coverage-detail p {
+    margin-bottom: 8px;
+    color: #666;
+}
+
+.detail-amount {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0066cc !important;
+    margin-top: 10px;
+}
+
+/* 테이블 */
+.premium-table,
+.age-table {
+    width: 100%;
+    background: #fff;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.premium-table thead,
+.age-table thead {
+    background: #0066cc;
+    color: #fff;
+}
+
+.premium-table th,
+.premium-table td,
+.age-table th,
+.age-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.premium-table th,
+.age-table th {
+    font-weight: 600;
+}
+
+.premium-table tbody tr:hover,
+.age-table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+.total-row {
+    background: #f0f7ff !important;
+    font-weight: bold;
+}
+
+.total-row td {
+    border-bottom: none;
+}
+
+/* 중요확인사항 */
+.important-notices {
+    display: grid;
+    gap: 30px;
+}
+
+.notice-item {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.notice-item h4 {
+    font-size: 20px;
+    color: #0066cc;
+    margin-bottom: 20px;
+}
+
+.notice-item ul {
+    list-style-position: inside;
+    color: #666;
+}
+
+.notice-item li {
+    margin-bottom: 12px;
+    padding-left: 10px;
+    line-height: 1.6;
+}
+
+/* 상담 섹션 */
+.contact-section {
+    background: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    margin-top: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.contact-section h4 {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.contact-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.contact-item:hover {
+    background: #f0f7ff;
+    transform: translateY(-3px);
+}
+
+.contact-icon {
+    font-size: 36px;
+}
+
+.contact-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.contact-detail {
+    color: #666;
+    font-size: 14px;
+}
+
+/* 플로팅 버튼 */
+.floating-buttons {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 90;
+}
+
+.floating-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    background: #0066cc;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,102,204,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.floating-btn:hover {
+    background: #0052a3;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,102,204,0.5);
+}
+
+.btn-icon {
+    font-size: 20px;
+}
+
+.btn-text {
+    font-weight: 600;
+}
+
+/* 푸터 */
+.footer {
+    background: #2c3e50;
+    color: #fff;
+    padding: 60px 0 30px;
+    margin-top: 80px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.footer-section p {
+    margin-bottom: 10px;
+    color: #bdc3c7;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section li {
+    margin-bottom: 10px;
+}
+
+.footer-section a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    padding-top: 30px;
+    border-top: 1px solid #34495e;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #95a5a6;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* 모달 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    font-size: 20px;
+    color: #333;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.occupation-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.occupation-search .form-input {
+    flex: 1;
+}
+
+.occupation-list {
+    display: grid;
+    gap: 10px;
+}
+
+.occupation-option {
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.occupation-option:hover {
+    background: #0066cc;
+    color: #fff;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-banner {
+        padding: 30px 20px;
+    }
+
+    .hero-title {
+        font-size: 24px;
+    }
+
+    .calculator-section {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .result-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .floating-buttons {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .floating-btn {
+        padding: 12px 16px;
+    }
+
+    .btn-text {
+        display: none;
+    }
+}
